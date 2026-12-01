@@ -1,0 +1,412 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sleek Spaces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky header, short title band, filter row, responsive card grid, slide-in cart drawer. */
+:root {
+  --bg: #FFFFFF; --surface: #FFFFFF; --tint: #F4F4F2; --ink: #1A1A18; --muted: #63635F;
+  --line: #E9E9E6; --accent: #5B2C83; --on-accent: #FFFFFF; --linen: #F7F8F8; --mirror: #CBD7DE; --note: #8A3B24;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+:root { color-scheme: light; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+button, select, input { font: inherit; color: inherit; }
+body, button, select, option, summary { text-transform: capitalize; }
+input { text-transform: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.bar { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; margin-right: auto; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 18px; font-size: 14px; }
+nav a, nav span { color: var(--muted); text-decoration: none; }
+nav a[aria-current] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+nav span { opacity: .55; }
+.cart-btn { display: inline-flex; align-items: center; gap: 8px; background: #000000; color: #FFFFFF; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 500; }
+.cart-btn b { background: none; color: #B98CEB; padding: 0; text-align: center; font-size: 14px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { nav { display: none; } }
+
+.title { padding: 36px 0 20px; display: grid; gap: 8px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0; }
+
+.tools { margin: 16px 0 24px; font-size: 15px; color: var(--ink); }
+.tools > summary { display: inline-flex; align-items: center; gap: 10px; background: var(--tint); padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; list-style: none; user-select: none; }
+.tools > summary::-webkit-details-marker { display: none; }
+.tools > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tools[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+#fcount { background: var(--accent); color: var(--on-accent); border-radius: 999px; min-width: 20px; padding: 0 6px; text-align: center; font-size: 12px; line-height: 20px; }
+.fpanel { display: grid; gap: 20px; padding: 20px; margin-top: 8px; background: var(--tint); border-radius: 14px; }
+.fgroup { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.flabel { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.frow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.chip { border: 0; background: var(--surface); color: var(--ink); border-radius: 10px; height: 42px; padding: 0 10px; cursor: pointer; font-size: 14px; font-weight: 500; text-align: center; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+select, input[type=search], .form input { background: var(--surface); border: 0; border-radius: 10px; height: 42px; padding: 0 12px; min-width: 0; width: 100%; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.card { background: var(--card, #F5F5F3); border: 1px solid #DCDCD8; border-radius: 12px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.art { background: #FFFFFF; color: #787873; aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; font-size: 15px; letter-spacing: .04em; }
+.cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.meta { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.cbody h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+.finish { margin: 0; color: var(--muted); font-size: 13px; }
+.cbody select { width: 100%; margin-top: 4px; background: var(--surface); border: 1px solid #C9C9C4; border-radius: 6px; height: 40px; padding: 0 10px; }
+.cbody select:hover { border-color: var(--muted); }
+.buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+.price { font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums; }
+.sample { display: block; font-size: 11px; font-weight: 500; color: #000000; letter-spacing: .03em; }
+.add { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 600; }
+details { margin-top: 10px; padding-top: 4px; font-size: 13px; color: var(--muted); }
+summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+details p { margin: 8px 0 0; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 0; }
+
+footer { margin-top: 48px; padding-top: 8px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-width: 70ch; }
+footer p { margin: 0; }
+.sp { color: #000000; font-weight: 500; }
+
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 20; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100%); background: var(--surface); z-index: 21;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) 0;
+}
+.dhead { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+.dhead h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+.x { background: var(--tint); border: 0; border-radius: 8px; padding: 5px 11px; cursor: pointer; }
+.dbody { flex: 1; overflow-y: auto; padding: 8px 20px; min-height: 0; }
+.dfoot { background: var(--tint); padding: 16px 20px; display: grid; gap: 8px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.row.total { font-weight: 600; font-size: 17px; }
+.row.small { color: var(--muted); font-size: 13px; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; }
+.line .nm { font-weight: 500; min-width: 0; }
+.line .sub { color: var(--muted); font-size: 12px; }
+.line .lp { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.qty { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
+.qty button { width: 28px; height: 28px; border: 0; background: var(--tint); border-radius: 6px; cursor: pointer; }
+.qty span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.rm { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; margin-left: 10px; }
+.go { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; width: 100%; }
+.go[disabled] { opacity: .45; cursor: not-allowed; }
+.ghost { background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; padding: 4px; }
+.form { display: grid; gap: 12px; padding: 14px 0; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.form input { width: 100%; color: var(--ink); background: var(--tint); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.note { font-size: 12px; color: var(--note); margin: 0; }
+.done { padding: 28px 0; display: grid; gap: 10px; }
+.done h3 { font-family: var(--font-display); margin: 0; font-size: 22px; }
+.done p { margin: 0; color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--accent); } }
+</style>
+
+<header class="top">
+  <div class="bar">
+    <div class="logo">Sleek<span>Spaces</span></div>
+    <nav aria-label="Rooms">
+      <a href="#bedroom" aria-current="page">Bedroom</a>
+      <span title="Coming soon">Living</span>
+      <span title="Coming soon">Dining</span>
+    </nav>
+    <button class="cart-btn" id="open-cart" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="title">
+    <div class="eyebrow">Bedroom</div>
+    <h1>Beds, dressers, nightstands and mirrors</h1>
+    <p class="lede">Cherry, dark brown, white, black and grey, from captain's beds with built-in drawers to velvet panel beds and matching dresser mirrors.</p>
+  </section>
+
+  <details class="tools" id="filters">
+    <summary>Filters <span id="fcount" hidden></span></summary>
+    <div class="fpanel">
+      <div class="fgroup">
+        <span class="flabel" id="type-label">Type</span>
+        <div class="chips" id="chips" role="group" aria-labelledby="type-label"></div>
+      </div>
+      <div class="frow">
+        <label class="fgroup" for="finish"><span class="flabel">Finish</span>
+          <select id="finish">
+            <option value="all">All finishes</option><option value="cherry">Cherry</option><option value="brown">Dark brown</option>
+            <option value="white">White</option><option value="black">Black</option><option value="grey">Grey</option>
+          </select>
+        </label>
+        <label class="fgroup" for="sort"><span class="flabel">Sort by</span>
+          <select id="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select>
+        </label>
+        <label class="fgroup" for="q"><span class="flabel">Search</span>
+          <input type="search" id="q" placeholder="Name or SKU">
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <footer>
+    <p>Prices marked <span class="sp">"Sample price"</span> are placeholders until the Sleek Spaces price list is loaded. Other prices follow current retailer listings for the same pieces.</p>
+    <p>Checkout is a demo: no payment is taken and nothing ships.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+  <div class="dhead"><h2 id="dtitle">Your cart</h2><button class="x" id="close-cart" aria-label="Close cart">Close</button></div>
+
+  <div id="v-cart" style="display:contents">
+    <div class="dbody" id="lines"></div>
+    <div class="dfoot">
+      <div class="row small"><span>Subtotal</span><span id="sub">$0.00</span></div>
+      <div class="row small"><span>Delivery (free over $1,500)</span><span id="ship">$0.00</span></div>
+      <div class="row total"><span>Total before tax</span><span id="tot">$0.00</span></div>
+      <button class="go" id="to-checkout" disabled>Checkout</button>
+    </div>
+  </div>
+
+  <form id="v-checkout" class="dbody form" hidden novalidate>
+    <label for="f-name">Full name<input id="f-name" autocomplete="name" required></label>
+    <label for="f-email">Email<input id="f-email" type="email" autocomplete="email" required></label>
+    <label for="f-addr">Delivery address<input id="f-addr" autocomplete="street-address" required></label>
+    <div class="two">
+      <label for="f-city">City<input id="f-city" autocomplete="address-level2" required></label>
+      <label for="f-zip">ZIP<input id="f-zip" inputmode="numeric" autocomplete="postal-code" required></label>
+    </div>
+    <p class="note">Demo checkout. No payment details are collected and nothing is sent anywhere.</p>
+    <p class="note" id="f-err" role="alert"></p>
+    <button class="go" type="submit" id="place">Place demo order</button>
+    <button class="ghost" type="button" id="back">Back to cart</button>
+  </form>
+
+  <div id="v-done" class="dbody done" hidden>
+    <h3>Order placed</h3>
+    <p id="done-msg"></p>
+    <p>This was a demo order. No payment was taken and nothing will ship.</p>
+    <button class="go" id="keep">Keep shopping</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  var FIN = { cherry: ['#7A3326', '#5A241A'], brown: ['#5B4130', '#412D20'], white: ['#ECEAE6', '#CFCBC4'], black: ['#2A2D31', '#1A1C1F'], grey: ['#8D959C', '#6E767D'] };
+  var FINLABEL = { cherry: 'Rich cherry', brown: 'Dark brown', white: 'White', black: 'Black', grey: 'Grey' };
+  var SHADES = ['#F5F5F3'];
+  var TYPES = [['all', 'All'], ['bed', 'Beds'], ['set', 'Sets'], ['dresser', 'Dressers'], ['nightstand', 'Nightstands'], ['mirror', 'Mirrors'], ['daybed', 'Daybeds']];
+
+  // Names, SKUs, finishes and dimensions follow the Crown Mark catalog. sample:true means the price is a placeholder.
+  var P = [
+    { id: 'emily-bed', name: "Emily Captain's Bed", coll: 'Emily', sku: 'B4255-Q / B4265-K', type: 'bed', fin: 'cherry', storage: true, sample: true,
+      v: [{ l: 'Queen', p: 899 }, { l: 'King', p: 999 }],
+      d: 'Bookcase headboard with two small drawers and two open shelves, deep drawers on both sides and four storage drawers across the footboard. Needs a box spring.', dim: 'King: 78.7" W × 92.8" D × 55.7" H, 336.6 lb' },
+    { id: 'emily-dresser', name: 'Emily Dresser', coll: 'Emily', sku: 'B4201', type: 'dresser', fin: 'cherry', sample: true, v: [{ l: 'One size', p: 649 }],
+      d: 'Eight-drawer dresser that matches the Emily bed.', dim: 'Matching mirror sold separately (B4201-1)' },
+    { id: 'emily-mirror', name: 'Emily Dresser Mirror', coll: 'Emily', sku: 'B4201-1', type: 'mirror', fin: 'cherry', sample: true, v: [{ l: 'One size', p: 129 }],
+      d: 'Framed mirror sized for the Emily dresser.', dim: '34.8" × 39.4"' },
+    { id: 'emily-nightstand', name: 'Emily Nightstand', coll: 'Emily', sku: 'B4202', type: 'nightstand', fin: 'cherry', sample: true, v: [{ l: 'One size', p: 249 }],
+      d: 'Three-drawer nightstand to sit beside the Emily bed.', dim: '17" × 25.4" × 25.6"' },
+    { id: 'sheffield-ns', name: 'Sheffield Nightstand', coll: 'Sheffield', sku: 'B1100-2', type: 'nightstand', fin: 'cherry', sample: true, v: [{ l: 'One size', p: 299 }],
+      d: '100% solid wood with nickel-plated drawer pulls and bracket feet.', dim: '30" W × 18" D × 30" H, 74.8 lb' },
+    { id: 'remington-set', name: 'Remington 4-Piece Queen Set', coll: 'Remington', sku: '1019B', type: 'set', fin: 'white', v: [{ l: 'Queen', p: 1049.96 }],
+      d: 'Queen bed, nightstand, and a dresser with mirror. Streamlined drawer pulls.', dim: 'Four pieces' },
+    { id: 'remington-dresser', name: 'Remington Dresser', coll: 'Remington', sku: 'Remington collection', type: 'dresser', fin: 'white', v: [{ l: 'One size', p: 477.99 }],
+      d: 'Roomy white dresser from the Remington collection.', dim: 'Sold separately or as part of the 4-piece set' },
+    { id: 'remington-mirror', name: 'Remington Dresser Mirror', coll: 'Remington', sku: 'Remington collection', type: 'mirror', fin: 'white', v: [{ l: 'One size', p: 76.99 }],
+      d: 'Dresser mirror that completes the Remington set.', dim: 'Pairs with the Remington dresser' },
+    { id: 'ethel-dresser', name: 'Ethel 7-Drawer Dresser', coll: 'Ethel', sku: 'Ethel collection', type: 'dresser', fin: 'brown', v: [{ l: 'One size', p: 578.99 }],
+      d: 'Seven drawers in dark brown wood with sleek hardware. Pairs with the Ethel upholstered panel bed.', dim: 'Seven drawers' },
+    { id: 'nyomi-mirror', name: 'Nyomi Dresser Mirror', coll: 'Nyomi', sku: 'Nyomi collection', type: 'mirror', fin: 'white', v: [{ l: 'One size', p: 66.99 }],
+      d: 'White dresser mirror from the Nyomi collection.', dim: 'Pairs with the Nyomi dresser' },
+    { id: 'cadence-bed', name: 'Cadence Panel Bed', coll: 'Cadence', sku: 'B4511', type: 'bed', fin: 'black', sample: true,
+      v: [{ l: 'Queen', p: 749 }, { l: 'King', p: 849 }],
+      d: 'Black panel bed from the Cadence bedroom collection.', dim: 'Queen: 84.64" W × 63.4" D × 60.83" H' },
+    { id: 'jayme-set', name: 'Jayme 6-Piece King Set', coll: 'Jayme', sku: 'NL.JAYME.BD6.KING', type: 'set', fin: 'white', storage: true, sample: true, v: [{ l: 'King', p: 2199 }],
+      d: 'Storage bedroom set in a contemporary White Mist finish, built for a clean, organized room.', dim: 'Six pieces' },
+    { id: 'claribelle-bed', name: 'Claribelle Storage Bed', coll: 'Claribelle', sku: 'B1820', type: 'bed', fin: 'white', storage: true, sample: true, v: [{ l: 'Queen', p: 649 }],
+      d: 'Queen storage bed with a footboard drawer, in white.', dim: '95.5" × 65" × 54.5"' },
+    { id: 'chantilly-bed', name: 'Chantilly Velvet Bed', coll: 'Chantilly', sku: '5265BK', type: 'bed', fin: 'black', sample: true,
+      v: [{ l: 'Queen', p: 799 }, { l: 'King', p: 899 }],
+      d: 'Black velvet headboard with footboard, rail and wings.', dim: 'Queen: 92.5" × 64.9" × 67.3"' },
+    { id: 'daybed-5335', name: 'Grey Daybed', coll: 'Daybeds', sku: '5335GY', type: 'daybed', fin: 'grey', v: [{ l: 'One size', p: 328 }],
+      d: 'One piece for seating, sleeping and reading.', dim: 'Daybed' }
+  ];
+
+  function art(p) {
+    var c = FIN[p.fin][0], d = FIN[p.fin][1];
+    function bed() {
+      var s = '<rect x="40" y="26" width="160" height="76" rx="7" fill="' + c + '"/><rect x="50" y="36" width="140" height="56" rx="4" fill="' + d + '" opacity=".35"/>' +
+        '<rect x="32" y="88" width="176" height="34" rx="6" fill="var(--linen)"/><rect x="48" y="80" width="62" height="16" rx="7" fill="var(--linen)" stroke="' + d + '" stroke-opacity=".3"/><rect x="130" y="80" width="62" height="16" rx="7" fill="var(--linen)" stroke="' + d + '" stroke-opacity=".3"/>' +
+        '<rect x="36" y="116" width="168" height="28" rx="4" fill="' + c + '"/>';
+      if (p.storage) s += '<rect x="46" y="121" width="70" height="17" rx="2" fill="none" stroke="' + d + '" stroke-width="2"/><rect x="124" y="121" width="70" height="17" rx="2" fill="none" stroke="' + d + '" stroke-width="2"/>';
+      return s + '<rect x="40" y="142" width="9" height="10" fill="' + d + '"/><rect x="191" y="142" width="9" height="10" fill="' + d + '"/>';
+    }
+    function dresser() {
+      var s = '<rect x="35" y="48" width="170" height="92" rx="5" fill="' + c + '"/>', y, x;
+      for (y = 0; y < 3; y++) for (x = 0; x < 2; x++) {
+        s += '<rect x="' + (43 + x * 82) + '" y="' + (55 + y * 28) + '" width="74" height="23" rx="2" fill="none" stroke="' + d + '" stroke-width="2"/><circle cx="' + (80 + x * 82) + '" cy="' + (66.5 + y * 28) + '" r="3" fill="' + d + '"/>';
+      }
+      return s + '<rect x="42" y="140" width="10" height="10" fill="' + d + '"/><rect x="188" y="140" width="10" height="10" fill="' + d + '"/>';
+    }
+    function nightstand() {
+      return '<rect x="78" y="62" width="84" height="76" rx="5" fill="' + c + '"/><rect x="85" y="69" width="70" height="28" rx="2" fill="none" stroke="' + d + '" stroke-width="2"/><rect x="85" y="102" width="70" height="28" rx="2" fill="none" stroke="' + d + '" stroke-width="2"/>' +
+        '<circle cx="120" cy="83" r="3" fill="' + d + '"/><circle cx="120" cy="116" r="3" fill="' + d + '"/><rect x="84" y="138" width="8" height="12" fill="' + d + '"/><rect x="148" y="138" width="8" height="12" fill="' + d + '"/>';
+    }
+    function mirror() {
+      return '<rect x="72" y="16" width="96" height="134" rx="9" fill="' + c + '"/><rect x="81" y="25" width="78" height="116" rx="4" fill="var(--mirror)"/><path d="M92 141 L128 25 L140 25 L104 141 Z" fill="#fff" opacity=".18"/>';
+    }
+    function daybed() {
+      return '<rect x="34" y="52" width="172" height="46" rx="7" fill="' + c + '"/><rect x="42" y="60" width="156" height="32" rx="4" fill="' + d + '" opacity=".35"/><rect x="28" y="94" width="184" height="30" rx="6" fill="var(--linen)" stroke="' + c + '" stroke-width="3"/>' +
+        '<rect x="24" y="64" width="12" height="70" rx="4" fill="' + c + '"/><rect x="204" y="64" width="12" height="70" rx="4" fill="' + c + '"/><rect x="34" y="134" width="8" height="16" fill="' + d + '"/><rect x="198" y="134" width="8" height="16" fill="' + d + '"/>';
+    }
+    var body;
+    if (p.type === 'bed') body = bed();
+    else if (p.type === 'dresser') body = dresser();
+    else if (p.type === 'nightstand') body = nightstand();
+    else if (p.type === 'mirror') body = mirror();
+    else if (p.type === 'daybed') body = daybed();
+    else body = '<g transform="translate(-14 28) scale(.62)">' + bed() + '</g><g transform="translate(102 47) scale(.5)">' + dresser() + '</g>';
+    return '<svg viewBox="0 0 240 160" role="img" aria-label="' + p.name + ' illustration">' + body + '</svg>';
+  }
+
+  var state = { type: 'all', fin: 'all', sort: 'featured', q: '' };
+  var cart = [];
+  try { var saved = JSON.parse(localStorage.getItem('ss-cart') || '[]'); if (Array.isArray(saved)) cart = saved.filter(function (i) { return find(i.id) && find(i.id).v[i.v]; }); } catch (e) {}
+  function find(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+  function save() { try { localStorage.setItem('ss-cart', JSON.stringify(cart)); } catch (e) {} }
+  var $ = function (s) { return document.querySelector(s); };
+  function money(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+  function minPrice(p) { return Math.min.apply(null, p.v.map(function (x) { return x.p; })); }
+
+  function renderChips() {
+    $('#chips').innerHTML = TYPES.map(function (t) {
+      return '<button class="chip" data-type="' + t[0] + '" aria-pressed="' + (state.type === t[0]) + '">' + t[1] + '</button>';
+    }).join('');
+  }
+
+  function renderGrid() {
+    var q = state.q.trim().toLowerCase();
+    var n = (state.type !== 'all') + (state.fin !== 'all') + (state.sort !== 'featured') + (q ? 1 : 0);
+    $('#fcount').textContent = n; $('#fcount').hidden = n === 0;
+    var list = P.filter(function (p) {
+      return (state.type === 'all' || p.type === state.type) && (state.fin === 'all' || p.fin === state.fin) &&
+        (!q || (p.name + ' ' + p.sku + ' ' + p.coll).toLowerCase().indexOf(q) > -1);
+    });
+    if (state.sort === 'low') list.sort(function (a, b) { return minPrice(a) - minPrice(b); });
+    if (state.sort === 'high') list.sort(function (a, b) { return minPrice(b) - minPrice(a); });
+    if (!list.length) { $('#grid').innerHTML = '<p class="empty">Nothing matches those filters. Try another finish or clear the search.</p>'; return; }
+    $('#grid').innerHTML = list.map(function (p) {
+      var multi = p.v.length > 1;
+      return '<article class="card" data-id="' + p.id + '" style="--card:' + SHADES[P.indexOf(p) % SHADES.length] + '"><div class="art" role="img" aria-label="No photo for ' + p.name + '">n/a</div><div class="cbody">' +
+        '<p class="meta">' + p.coll + ' · ' + p.sku + '</p><h3>' + p.name + '</h3><p class="finish">' + FINLABEL[p.fin] + '</p>' +
+        (multi ? '<select aria-label="Size for ' + p.name + '" data-var>' + p.v.map(function (x, i) { return '<option value="' + i + '">' + x.l + '</option>'; }).join('') + '</select>' : '') +
+        '<div class="buy"><div><span class="price">' + money(p.v[0].p) + '</span>' + (p.sample ? '<span class="sample">Sample price</span>' : '') + '</div><button class="add" data-add>Add to cart</button></div>' +
+        '<details><summary>Details</summary><p>' + p.d + '</p><p>' + p.dim + '</p></details></div></article>';
+    }).join('');
+  }
+
+  function totals() {
+    var sub = cart.reduce(function (s, i) { return s + find(i.id).v[i.v].p * i.qty; }, 0);
+    var ship = sub === 0 || sub >= 1500 ? 0 : 89;
+    return { sub: sub, ship: ship, tot: sub + ship };
+  }
+
+  function renderCart() {
+    var n = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    $('#count').textContent = n;
+    var t = totals();
+    $('#sub').textContent = money(t.sub); $('#ship').textContent = money(t.ship); $('#tot').textContent = money(t.tot);
+    $('#to-checkout').disabled = n === 0;
+    $('#lines').innerHTML = n === 0 ? '<p class="empty">Your cart is empty.</p>' : cart.map(function (i, idx) {
+      var p = find(i.id), v = p.v[i.v];
+      return '<div class="line"><div><div class="nm">' + p.name + '</div><div class="sub">' + (p.v.length > 1 ? v.l + ' · ' : '') + FINLABEL[p.fin] + ' · ' + p.sku + '</div>' +
+        '<div class="qty"><button data-dec="' + idx + '" aria-label="Fewer">−</button><span>' + i.qty + '</span><button data-inc="' + idx + '" aria-label="More">+</button><button class="rm" data-rm="' + idx + '">Remove</button></div></div>' +
+        '<div class="lp">' + money(v.p * i.qty) + '</div></div>';
+    }).join('');
+    save();
+  }
+
+  function view(name) {
+    $('#v-cart').style.display = name === 'cart' ? 'contents' : 'none';
+    $('#v-checkout').hidden = name !== 'checkout';
+    $('#v-done').hidden = name !== 'done';
+    $('#dtitle').textContent = name === 'cart' ? 'Your cart' : name === 'checkout' ? 'Delivery details' : 'Thank you';
+  }
+  function openCart() { view('cart'); $('#drawer').hidden = false; $('#scrim').hidden = false; $('#close-cart').focus(); }
+  function closeCart() { $('#drawer').hidden = true; $('#scrim').hidden = true; $('#open-cart').focus(); }
+  var tt;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 1800); }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('#open-cart')) return openCart();
+    if (t.closest('#close-cart') || t.id === 'scrim' || t.id === 'keep') return closeCart();
+    var chip = t.closest('[data-type]');
+    if (chip) { state.type = chip.dataset.type; renderChips(); renderGrid(); return; }
+    if (t.closest('[data-add]')) {
+      var card = t.closest('.card'), id = card.dataset.id, sel = card.querySelector('[data-var]'), vi = sel ? +sel.value : 0;
+      var hit = cart.filter(function (i) { return i.id === id && i.v === vi; })[0];
+      if (hit) hit.qty++; else cart.push({ id: id, v: vi, qty: 1 });
+      renderCart(); toast('Added ' + find(id).name);
+      return;
+    }
+    var inc = t.closest('[data-inc]'), dec = t.closest('[data-dec]'), rm = t.closest('[data-rm]');
+    if (inc) cart[+inc.dataset.inc].qty++;
+    else if (dec) { var i = cart[+dec.dataset.dec]; i.qty = Math.max(1, i.qty - 1); }
+    else if (rm) cart.splice(+rm.dataset.rm, 1);
+    else if (t.closest('#to-checkout')) return view('checkout');
+    else if (t.closest('#back')) return view('cart');
+    else return;
+    renderCart();
+  });
+
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('[data-var]')) {
+      var card = e.target.closest('.card'), p = find(card.dataset.id);
+      card.querySelector('.price').textContent = money(p.v[+e.target.value].p);
+    }
+    if (e.target.id === 'finish') { state.fin = e.target.value; renderGrid(); }
+    if (e.target.id === 'sort') { state.sort = e.target.value; renderGrid(); }
+  });
+  $('#q').addEventListener('input', function (e) { state.q = e.target.value; renderGrid(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#drawer').hidden) closeCart(); });
+
+  $('#v-checkout').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ids = ['f-name', 'f-email', 'f-addr', 'f-city', 'f-zip'], bad = ids.filter(function (id) { return !$('#' + id).value.trim(); });
+    var email = $('#f-email').value;
+    if (bad.length) { $('#f-err').textContent = 'Fill in every field to place the order.'; $('#' + bad[0]).focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { $('#f-err').textContent = 'Enter a valid email address.'; $('#f-email').focus(); return; }
+    $('#f-err').textContent = '';
+    var t = totals(), no = 'SS-' + String(Math.floor(100000 + Math.random() * 900000));
+    $('#done-msg').textContent = 'Order ' + no + ' for ' + money(t.tot) + ' before tax, to ' + $('#f-name').value.trim() + ', ' + $('#f-city').value.trim() + '.';
+    cart = []; renderCart(); view('done');
+  });
+
+  renderChips(); renderGrid(); renderCart();
+})();
+</script>
+
+</body></html>
