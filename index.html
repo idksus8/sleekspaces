@@ -1,6 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sleek Spaces</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -40,7 +43,7 @@ nav a, nav span { color: var(--muted); text-decoration: none; }
 nav a[aria-current] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 nav span { opacity: .55; }
 .cart-btn { display: inline-flex; align-items: center; gap: 8px; background: #000000; color: #FFFFFF; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 500; }
-.cart-btn b { background: none; color: #B98CEB; padding: 0; text-align: center; font-size: 14px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; }
+.cart-btn b { background: #FFFFFF; color: var(--accent); border-radius: 999px; min-width: 22px; padding: 0 6px; text-align: center; font-size: 12px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { nav { display: none; } }
 
 .title { padding: 36px 0 20px; display: grid; gap: 8px; }
@@ -121,6 +124,10 @@ footer p { margin: 0; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); }
 @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--accent); } }
 </style>
+<style>[hidden]{display:none!important} body{margin:0}</style>
+</head>
+<body>
+
 
 <header class="top">
   <div class="bar">
@@ -409,4 +416,5 @@ footer p { margin: 0; }
 })();
 </script>
 
-</body></html>
+</body>
+</html>
